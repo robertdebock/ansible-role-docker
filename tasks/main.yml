@@ -10,6 +10,7 @@
   ansible.builtin.pip:
     name: "{{ docker_pip_packages }}"
     state: present
+    break_system_packages: "{{ ansible_facts['os_family'] == 'Suse' }}"
   when:
     - docker_pip_packages | length > 0
 
